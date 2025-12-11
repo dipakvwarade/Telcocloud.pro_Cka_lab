@@ -355,8 +355,13 @@ rules:
 ### Encrypt Secrets at Rest
 
 ```bash
-# Generate encryption key
-head -c 32 /dev/urandom | base64
+# Generate encryption key and store securely
+ENCRYPTION_KEY=$(head -c 32 /dev/urandom | base64)
+
+# IMPORTANT: Store this key in a secure location (e.g., Vault, encrypted storage)
+# For production: Use key management service (KMS) or Hardware Security Module (HSM)
+echo "$ENCRYPTION_KEY" | sudo tee /etc/kubernetes/encryption-key.txt > /dev/null
+sudo chmod 600 /etc/kubernetes/encryption-key.txt
 
 # Create encryption config
 cat <<EOF | sudo tee /etc/kubernetes/encryption-config.yaml
@@ -369,9 +374,18 @@ resources:
     - aescbc:
         keys:
         - name: key1
-          secret: <base64-key-from-above>
+          secret: $ENCRYPTION_KEY
     - identity: {}
 EOF
+
+# Secure the encryption config file
+sudo chmod 600 /etc/kubernetes/encryption-config.yaml
+
+# Key Rotation: Plan to rotate encryption keys every 90 days
+# 1. Add new key to the configuration (as first key)
+# 2. Restart API server
+# 3. Re-encrypt all secrets: kubectl get secrets --all-namespaces -o json | kubectl replace -f -
+# 4. Remove old key after verification
 
 # Update kube-apiserver manifest
 sudo vi /etc/kubernetes/manifests/kube-apiserver.yaml

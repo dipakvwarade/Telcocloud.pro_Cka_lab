@@ -184,6 +184,16 @@ sudo apt-get install -y kubelet=1.29.0-1.1 kubeadm=1.29.0-1.1 kubectl=1.29.0-1.1
 # Hold packages at current version
 sudo apt-mark hold kubelet kubeadm kubectl
 
+# IMPORTANT: Version Management
+# - Holding packages prevents automatic updates but requires manual upgrade planning
+# - Schedule quarterly reviews for security patches and Kubernetes version updates
+# - Before upgrading:
+#   1. Review release notes and CVEs
+#   2. Test in non-production environment
+#   3. Backup etcd and cluster configuration
+#   4. Follow controlled upgrade process (control plane first, then workers)
+# - To upgrade: sudo apt-mark unhold kubeadm kubectl kubelet
+
 # Enable kubelet
 sudo systemctl enable --now kubelet
 ```

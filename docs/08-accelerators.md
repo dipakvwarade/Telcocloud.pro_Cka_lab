@@ -64,6 +64,11 @@ lspci -vvv -s 6b:00.0
 # Download QAT driver
 QAT_VERSION="QAT20.L.1.0.50-00003"
 wget https://downloadmirror.intel.com/783270/${QAT_VERSION}.tar.gz
+wget https://downloadmirror.intel.com/783270/${QAT_VERSION}.tar.gz.sha256
+
+# Verify integrity before extracting
+sha256sum -c ${QAT_VERSION}.tar.gz.sha256 || { echo "Checksum verification failed!"; exit 1; }
+
 tar -xzf ${QAT_VERSION}.tar.gz
 cd ${QAT_VERSION}
 

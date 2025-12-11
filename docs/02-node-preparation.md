@@ -394,16 +394,35 @@ sudo sysctl -p /etc/sysctl.d/99-kubernetes-telco.conf
 ### Disable Unnecessary Services
 
 ```bash
-# Disable services that may cause jitter
-sudo systemctl disable --now \
-    irqbalance \
-    firewalld \
-    ufw \
-    apparmor \
-    unattended-upgrades
+# SECURITY NOTE: Only disable services that conflict with performance requirements
+# For production, implement alternative security controls
 
-# Mask to prevent accidental start
+# Disable irqbalance (conflicts with manual IRQ affinity)
+sudo systemctl disable --now irqbalance
 sudo systemctl mask irqbalance
+
+# Disable unattended-upgrades (use controlled update windows)
+sudo systemctl disable --now unattended-upgrades
+
+# FIREWALL: Instead of disabling, configure firewall rules for required ports
+# See cluster installation documentation for required ports
+# For UFW:
+sudo ufw allow 22/tcp    # SSH
+sudo ufw allow 6443/tcp  # K8s API
+sudo ufw allow 10250/tcp # Kubelet
+sudo ufw allow 2379:2380/tcp  # etcd
+# Enable UFW after configuring all required ports:
+# sudo ufw enable
+
+# APPARMOR: Keep AppArmor enabled and use profiles for containers
+# Instead of disabling, create custom profiles for CNF workloads
+# See Security Hardening documentation (09-security.md)
+sudo systemctl enable apparmor
+sudo aa-enforce /etc/apparmor.d/*
+
+# SELINUX (on RHEL-based systems): Use enforcing mode with custom policies
+# setenforce 1
+# Configure custom SELinux policies for CNF workloads
 ```
 
 ### Configure NTP for Time Synchronization

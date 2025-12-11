@@ -106,6 +106,11 @@ sudo dnf install -y \
 cd /opt
 DPDK_VERSION=23.11
 sudo wget https://fast.dpdk.org/rel/dpdk-${DPDK_VERSION}.tar.xz
+sudo wget https://fast.dpdk.org/rel/dpdk-${DPDK_VERSION}.tar.xz.sha256
+
+# Verify checksum before extracting
+sha256sum -c dpdk-${DPDK_VERSION}.tar.xz.sha256
+
 sudo tar xf dpdk-${DPDK_VERSION}.tar.xz
 cd dpdk-${DPDK_VERSION}
 

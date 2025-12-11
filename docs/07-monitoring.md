@@ -41,12 +41,24 @@ helm repo update
 # Create namespace
 kubectl create namespace monitoring
 
+# Create Grafana admin password secret
+kubectl create secret generic grafana-admin-credentials \
+  --from-literal=admin-user=admin \
+  --from-literal=admin-password=$(openssl rand -base64 20) \
+  --namespace monitoring
+
+# Display password for initial login (store this securely!)
+kubectl get secret grafana-admin-credentials -n monitoring -o jsonpath='{.data.admin-password}' | base64 -d
+echo ""
+
 # Install kube-prometheus-stack
 helm install prometheus prometheus-community/kube-prometheus-stack \
   --namespace monitoring \
   --set prometheus.prometheusSpec.retention=30d \
   --set prometheus.prometheusSpec.storageSpec.volumeClaimTemplate.spec.resources.requests.storage=100Gi \
-  --set grafana.adminPassword=telco-admin-password \
+  --set grafana.admin.existingSecret=grafana-admin-credentials \
+  --set grafana.admin.userKey=admin-user \
+  --set grafana.admin.passwordKey=admin-password \
   --set prometheus.prometheusSpec.resources.requests.memory=4Gi \
   --set prometheus.prometheusSpec.resources.requests.cpu=2 \
   --set alertmanager.enabled=true
