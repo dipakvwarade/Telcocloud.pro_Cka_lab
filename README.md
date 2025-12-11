@@ -1,10 +1,23 @@
-Here's the updated `README.md` based on your Vagrantfile configuration:
-
-```markdown
 # Telcocloud.pro Kubernetes Lab Environment
 
 ## Overview
 A production-like Kubernetes cluster environment built with Vagrant, featuring a 3-node setup with Ubuntu 22.04 (Jammy Jellyfish) and Kubernetes v1.32.3.
+
+## 📚 Telco-Grade NFVI Documentation
+
+**NEW:** Comprehensive documentation for building production telco-grade Kubernetes infrastructure!
+
+👉 **[View Complete Documentation](docs/README.md)** 👈
+
+Learn how to build a carrier-grade NFVI platform with:
+- **SR-IOV** for high-performance networking
+- **DPDK** for accelerated packet processing  
+- **Huge Pages** for memory optimization
+- **Hardware Accelerators** (QAT, GPU, SmartNIC)
+- **Real-time tuning** for ultra-low latency
+- **Security hardening** for production deployments
+
+Perfect for: 5G Core, vEPC, IMS, vRAN, CDN, and other telco workloads.
 
 ## Key Features
 
@@ -136,13 +149,31 @@ https://www.linkedin.com/in/dipakwarade
 For updates, subscribe: 
 https://www.linkedin.com/newsletters/7162546832793927680
 
-## Whats comming ?
-- Grading
-- CKA schenarios
-- 4g and 5g deployment labs 
-```
-Would you like me to add any additional sections about:
-- Specific lab exercises?
-- Backup/restore procedures?
-- Security best practices for the environment?
-- Monitoring setup instructions?
+## What's Coming?
+- Grading system
+- CKA scenarios and practice exercises
+- 4G and 5G deployment labs
+- Production CNF deployment examples
+
+## 📖 Additional Resources
+
+### Documentation Guides
+- [Architecture Overview](docs/01-architecture-overview.md) - System design and hardware requirements
+- [Node Preparation](docs/02-node-preparation.md) - OS setup and kernel tuning
+- [SR-IOV Configuration](docs/03-sriov-configuration.md) - High-performance networking
+- [DPDK Setup](docs/04-dpdk-setup.md) - Fast packet processing
+- [Cluster Installation](docs/05-cluster-installation.md) - Kubernetes deployment
+- [Performance Tuning](docs/06-performance-tuning.md) - Optimization techniques
+- [Monitoring](docs/07-monitoring.md) - Observability and alerting
+- [Hardware Accelerators](docs/08-accelerators.md) - QAT, GPU, SmartNIC
+- [Security Hardening](docs/09-security.md) - Production security
+
+### Learning Path
+
+**Beginners**: Start with the Vagrant lab to understand Kubernetes basics, then explore the documentation.
+
+**Advanced Users**: Skip to the [Telco-Grade NFVI Documentation](docs/README.md) for production deployments with SR-IOV, DPDK, and hardware acceleration.
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit issues, fork the repository, and create pull requests.
